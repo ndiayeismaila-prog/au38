@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans text-texte-fonce bg-blanc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+  #root {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+@layer components {
+  .btn-bordeaux {
+    @apply bg-bordeaux text-blanc font-sans
+           text-sm tracking-[0.15em] uppercase
+           px-8 py-3.5 transition-all duration-300
+           hover:bg-bordeaux-clair
+           hover:-translate-y-0.5
+           hover:shadow-lg;
+  }
+  .btn-outline-bordeaux {
+    @apply border border-bordeaux text-bordeaux
+           font-sans text-sm tracking-[0.15em]
+           uppercase px-8 py-3
+           transition-all duration-300
+           hover:bg-bordeaux hover:text-blanc;
+  }
+  .btn-outline-light {
+    @apply border border-blanc/60 text-blanc
+           font-sans text-sm tracking-[0.15em]
+           uppercase px-8 py-3.5
+           transition-all duration-300
+           hover:bg-blanc hover:text-bois;
+  }
+  .label-tag {
+    @apply font-sans text-xs tracking-[0.35em]
+           uppercase text-or block;
+  }
+  .divider-or {
+    @apply flex items-center gap-4 my-6;
+  }
+  .etiquette-border {
+    @apply border border-or/30 p-6 relative;
+  }
+  .etiquette-border::before {
+    content: '✦';
+    @apply absolute -top-3 left-1/2
+           -translate-x-1/2 bg-blanc
+           px-3 text-or text-xs;
+  }
+  .etiquette-border-creme::before {
+    @apply bg-creme;
+  }
+  .etiquette-border-bois::before {
+    @apply bg-bois;
+  }
+}
+
+/* Masonry pour galerie */
+.masonry-grid {
+  column-count: 3;
+  column-gap: 8px;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+@media (max-width: 768px) {
+  .masonry-grid { column-count: 2; }
+}
+@media (max-width: 480px) {
+  .masonry-grid { column-count: 1; }
+}
